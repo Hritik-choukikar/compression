@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: myapp_com_service
+spec:
+  selector:
+    app: myapp_com
+  ports:
+  - port: 8001
+    targetPort: 8001

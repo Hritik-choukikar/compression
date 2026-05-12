@@ -13,18 +13,18 @@ from utils import verify_token,get_curr_user
 from fastapi.responses import JSONResponse
 
 app = FastAPI()
- 
+hey=["http://localhost:5500","http://127.0.0.1:5500","http://localhost:8009","http://127.0.0.1:8009","http://localhost:8005","http://127.0.0.1:8005","http://localhost:8006","http://127.0.0.1:8006","http://127.0.0.1:8008"]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5500","http://127.0.0.1:5500","http://localhost:8009","http://127.0.0.1:8009","http://localhost:8005","http://127.0.0.1:8005","http://localhost:8006","http://127.0.0.1:8006","http://127.0.0.1:8008"],  # Or specify your frontend origin like ["http://localhost:3000"]
+    allow_origins=["*"],  # Or specify your frontend origin like ["http://localhost:3000"]
     allow_credentials=True,
     allow_methods=["*"],  # Or ["POST"] if you want to restrict
     allow_headers=["*"]
 )
 
 
-ffmpeg_path = r"C:\Users\hriti\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.0-full_build\bin\ffmpeg.exe"
-
+# ffmpeg_path = r"C:\Users\hriti\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.0-full_build\bin\ffmpeg.exe"
+ffmpeg_path = "ffmpeg"
 s3=get_bucket_client()
 
 
@@ -67,9 +67,7 @@ async def finalize_upload(request:Request,curr_user:int=Depends(get_curr_user)):
     video_id = data["video_id"]
 
     headers = request.headers
-
-    print("kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",curr_user)
-     
+ 
     user_id=curr_user
 
     user_dir = os.path.join(tempfile.gettempdir(), str(user_id))
@@ -175,3 +173,13 @@ async def finalize_upload(request:Request,curr_user:int=Depends(get_curr_user)):
         if os.path.exists(full_path):
             os.remove(full_path)
         shutil.rmtree(segment_dir, ignore_errors=True)
+
+
+
+
+
+
+
+
+ 
+  

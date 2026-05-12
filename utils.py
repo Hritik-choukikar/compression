@@ -15,7 +15,7 @@ from fastapi.security import OAuth2PasswordBearer
  
 
 
-oauth2scheme=OAuth2PasswordBearer(tokenUrl='http://127.0.0.1:8009/auth/login')
+oauth2scheme=OAuth2PasswordBearer(tokenUrl=f'{setting.BASE_URL}/auth/login')
 
 def verify_token(auth_header: str) -> str:
      

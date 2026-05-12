@@ -1,2 +1,8 @@
 .env
 __pycache__/
+compression/
+k8s/secrets.yaml
+newmain.py 
+chunk_000.ts
+.claude/settings.json
+docker-compose.yml

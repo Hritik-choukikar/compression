@@ -1,6 +1,10 @@
 from pydantic_settings import BaseSettings
 from pathlib import Path
- 
+import os
+from dotenv import load_dotenv
+
+
+
 class Settings(BaseSettings):
     DB_USER:str
     DB_HOST:str
@@ -17,6 +21,7 @@ class Settings(BaseSettings):
     JWT_ALGORITHM:str
     ACCESS_TOKEN_EXPIRE_MINUTES:int
     BUCKET_ID:str
+    BASE_URL:str
      
     
 

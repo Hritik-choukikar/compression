@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp-com-deployment
+spec:
+  selector:
+    matchLabels:
+      app: myapp-com
+  template:
+    metadata:
+      labels:
+        app: myapp-com
+    spec:
+      containers:
+      - name: myapp-com-container
+        image: hritik2345/stream-service-compression:latest
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        ports:
+        - containerPort: 8001
