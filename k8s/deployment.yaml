@@ -23,3 +23,6 @@ spec:
             cpu: "500m"
         ports:
         - containerPort: 8001
+        envFrom:
+            - secretRef:
+                name: mycomsecret
