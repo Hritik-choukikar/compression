@@ -34,7 +34,7 @@ def root():
 
  
 
-@app.post("compress/upload-chunk")
+@app.post("/compress/upload-chunk")
 async def upload_chunk(request: Request,curr_user:int=Depends(get_curr_user)):
     headers = request.headers
      
@@ -61,7 +61,7 @@ async def upload_chunk(request: Request,curr_user:int=Depends(get_curr_user)):
 
  
 
-@app.post("compress/finalize-upload")
+@app.post("/compress/finalize-upload")
 async def finalize_upload(request:Request,curr_user:int=Depends(get_curr_user)):
     data = await request.json()
     video_id = data["video_id"]
