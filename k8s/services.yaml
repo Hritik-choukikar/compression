@@ -4,7 +4,7 @@ metadata:
   name: myapp-com-service
 spec:
   selector:
-    app: myapp_com
+    app: myapp-com
   ports:
   - port: 8001
     targetPort: 8001
