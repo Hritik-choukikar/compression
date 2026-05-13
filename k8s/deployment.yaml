@@ -20,7 +20,7 @@ spec:
             cpu: "250m"
           limits:
             memory: "512Mi"
-            cpu: "500m"
+            cpu: "250m"
         ports:
         - containerPort: 8001
         envFrom:
